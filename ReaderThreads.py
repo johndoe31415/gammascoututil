@@ -84,5 +84,7 @@ class RS232ReaderThread(threading.Thread):
 	def close(self):
 		if self._quit == False:
 			self._quit = True
+			if threading.current_thread() is not self:
+				self.join()
 			self._conn.close()
 
